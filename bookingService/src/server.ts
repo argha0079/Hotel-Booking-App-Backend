@@ -1,6 +1,6 @@
 import express from "express";
 import { serverConfig } from "./config/env.config.ts";
-import pingRouter from "./routers/ping.router.ts";
+import apiRouter from "./routers/api.router.ts";
 import logger from "./config/logger.config.ts";
 import { attachCorrelationMiddlware } from "./middlewares/correlation.middleware.ts";
 import { appErrorHandler, genericErrorHandler } from "./middlewares/error.middleware.ts";
@@ -11,7 +11,7 @@ app.use(express.json());
 
 app.use(attachCorrelationMiddlware);
 
-app.use("/ping", pingRouter);
+app.use("/api", apiRouter);
 
 app.use(appErrorHandler);
 app.use(genericErrorHandler);
